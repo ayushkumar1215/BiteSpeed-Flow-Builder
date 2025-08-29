@@ -1,46 +1,160 @@
-# Getting Started with Create React App
+# BiteSpeed Flow Builder
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern, interactive flow builder built with React, TypeScript, and React Flow. This project allows users to create, edit, and manage chatbot conversation flows with a drag-and-drop interface.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+### 🎯 Core Functionality
+- **Drag & Drop Interface**: Intuitive node-based flow creation
+- **Multiple Node Types**: Start, Message, Condition, Action, and End nodes
+- **Real-time Editing**: Edit node properties and connections on the fly
+- **Visual Flow Design**: Beautiful, modern UI with smooth animations
 
-### `npm start`
+### 🛠️ Node Types
+- **Start Node**: Entry point of the conversation flow
+- **Message Node**: Send messages to users
+- **Condition Node**: Add conditional logic with multiple outputs
+- **Action Node**: Perform specific actions
+- **End Node**: Terminate the conversation
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+### 💾 Data Management
+- **Save/Load**: Persist flows in browser localStorage
+- **Export/Import**: Export flows as JSON files
+- **Reset**: Clear the entire flow with confirmation
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+### 🎨 User Interface
+- **Node Palette**: Sidebar with available node types
+- **Properties Panel**: Edit node and edge properties
+- **Toolbar**: Quick access to save, load, reset, and export functions
+- **Mini Map**: Overview of the entire flow
+- **Controls**: Zoom, pan, and fit view controls
 
-### `npm test`
+## Technology Stack
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- **React 19**: Latest React with hooks and functional components
+- **TypeScript**: Type-safe development
+- **React Flow (@xyflow/react)**: Professional flow diagram library
+- **Styled Components**: CSS-in-JS styling
+- **Local Storage**: Client-side data persistence
 
-### `npm run build`
+## Getting Started
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Prerequisites
+- Node.js (v16 or higher)
+- npm or yarn
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Installation
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd bitespeed-flow-builder
+```
 
-### `npm run eject`
+2. Install dependencies:
+```bash
+npm install
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+3. Start the development server:
+```bash
+npm start
+```
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+4. Open [http://localhost:3000](http://localhost:3000) in your browser
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+### Available Scripts
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+- `npm start`: Start the development server
+- `npm run build`: Build the app for production
+- `npm test`: Run the test suite
+- `npm run eject`: Eject from Create React App (one-way operation)
 
-## Learn More
+## Usage
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Creating a Flow
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+1. **Add Nodes**: Drag nodes from the left palette onto the canvas
+2. **Connect Nodes**: Click and drag from a node's handle to another node
+3. **Edit Properties**: Select a node or edge to edit its properties in the right panel
+4. **Save Your Work**: Use the toolbar to save, load, or export your flow
+
+### Node Types and Usage
+
+#### Start Node
+- Entry point of your conversation flow
+- Only one start node per flow
+- Automatically positioned at the top
+
+#### Message Node
+- Send text messages to users
+- Edit the message content in the properties panel
+- Can have multiple outgoing connections
+
+#### Condition Node
+- Add conditional logic to your flow
+- Has two outputs: "true" and "false"
+- Edit the condition logic in the properties panel
+
+#### Action Node
+- Perform specific actions (API calls, database operations, etc.)
+- Edit the action description in the properties panel
+
+#### End Node
+- Terminate the conversation
+- No outgoing connections allowed
+
+### Keyboard Shortcuts
+
+- **Delete**: Remove selected nodes or edges
+- **Ctrl/Cmd + Z**: Undo (if implemented)
+- **Ctrl/Cmd + Y**: Redo (if implemented)
+
+## Project Structure
+
+```
+src/
+├── components/
+│   ├── CustomNodes.tsx      # Custom node components
+│   ├── FlowBuilder.tsx      # Main flow builder component
+│   ├── NodePalette.tsx      # Node selection palette
+│   ├── PropertiesPanel.tsx  # Properties editing panel
+│   └── Toolbar.tsx          # Main toolbar
+├── hooks/
+│   └── useFlowBuilder.ts    # Custom hook for flow state management
+├── types/
+│   └── flow.ts             # TypeScript type definitions
+├── App.tsx                 # Main application component
+└── index.tsx              # Application entry point
+```
+
+## Customization
+
+### Adding New Node Types
+
+1. Define the node type in `src/types/flow.ts`
+2. Create a custom component in `src/components/CustomNodes.tsx`
+3. Add the node to the `nodeTypes` object in `FlowBuilder.tsx`
+4. Update the node palette in `NodePalette.tsx`
+
+### Styling
+
+The project uses Styled Components for styling. You can customize the appearance by modifying the styled components in each file.
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests if applicable
+5. Submit a pull request
+
+## License
+
+This project is licensed under the MIT License.
+
+## Acknowledgments
+
+- [React Flow](https://reactflow.dev/) for the excellent flow diagram library
+- [BiteSpeed](https://bitespeed.com/) for the original task requirements
+- [Create React App](https://create-react-app.dev/) for the project scaffolding
